@@ -2,26 +2,44 @@
     <div>
         <label>Check-In Date:</label>
         <input type="date" formControlName="checkInDate">
+        <div *ngIf="reservationForm.get('checkInDate')?.touched && reservationForm.get('checkInDate')?.invalid">
+            *Check-In Date is required
+        </div>
     </div>
     <div>
         <label>Check-out Date:</label>
         <input type="date" formControlName="checkOutDate">
+        <div *ngIf="reservationForm.get('checkOutDate')?.touched && reservationForm.get('checkOutDate')?.invalid">
+            *Check-out Date is required
+        </div>
     </div>
     <div>
         <label>First Name:</label>
         <input type="text" formControlName="guestFirstName">
+        <div *ngIf="reservationForm.get('guestFirstName')?.touched && reservationForm.get('guestFirstName')?.invalid">
+            *First Name is required
+        </div>
     </div>
     <div>
         <label>Last Name:</label>
         <input type="text" formControlName="guestLastName">
+        <div *ngIf="reservationForm.get('guestLastName')?.touched && reservationForm.get('guestLastName')?.invalid">
+            *Last Name is required
+        </div>
     </div>
     <div>
         <label>Email:</label>
         <input type="email" formControlName="guestEmail">
+        <div *ngIf="reservationForm.get('guestEmail')?.touched && reservationForm.get('guestEmail')?.invalid">
+            *Email is required
+        </div>
     </div>
     <div>
         <label>Room Number:</label>
         <input type="number" formControlName="roomNumber">
+        <div *ngIf="reservationForm.get('roomNumber')?.touched && reservationForm.get('roomNumber')?.invalid">
+            *Room Number is required
+        </div>
     </div>
     <button type="submit" [disabled]="reservationForm.invalid">Submit</button>
 </form>
