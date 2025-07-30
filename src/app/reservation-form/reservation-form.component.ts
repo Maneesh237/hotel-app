@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Reservation } from '../models/reservation';
+import { ReservationService } from '../reservation/reservation.service';
 
 @Component({
   selector: 'app-reservation-form',
@@ -8,7 +10,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class ReservationFormComponent implements OnInit{
   reservationForm:FormGroup = new FormGroup({});
-  constructor(private formBuilder:FormBuilder){
+  constructor(private formBuilder:FormBuilder,private reservationService:ReservationService){
 
   }
   ngOnInit(): void {
@@ -24,7 +26,10 @@ export class ReservationFormComponent implements OnInit{
 
   onSubmit(){
     if(this.reservationForm.valid){
-      console.log("valid")
+      var reservation: Reservation=this.reservationForm.value;
+      this.reservationService.addReservation(reservation);
+      console.log(this.reservationService.getReservation())
+      
     }
   }
 }
