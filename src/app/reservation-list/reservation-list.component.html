@@ -1,1 +1,14 @@
-<p>reservation-list works!</p>
+<h1>Reservation list</h1>
+<ul *ngIf="reservations.length; else noReservation">
+    <li *ngFor="let reservation of reservations">
+    First Name: {{reservation.guestFirstName}}<br>
+    Last Name: {{reservation.guestLastName}}<br>
+    Email: {{reservation.guestEmail}}<br>
+    Check-In Date: {{reservation.checkInDate}}<br>
+    Check-Out Date: {{reservation.checkOutDate}}<br>
+    Room Number: {{reservation.roomNumber}}</li>
+</ul>
+
+<ng-template #noReservation>
+    <p>No reservations are available</p>
+</ng-template>

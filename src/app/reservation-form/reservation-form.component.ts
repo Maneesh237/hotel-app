@@ -28,7 +28,7 @@ export class ReservationFormComponent implements OnInit{
     if(this.reservationForm.valid){
       var reservation: Reservation=this.reservationForm.value;
       this.reservationService.addReservation(reservation);
-      console.log(this.reservationService.getReservation())
+      console.log(this.reservationService.getReservations())
       
     }
   }

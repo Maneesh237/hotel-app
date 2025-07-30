@@ -10,7 +10,7 @@ export class ReservationService {
     this.reservations = savedReservations ? JSON.parse(savedReservations) : []
   }
 
-  getReservation():Reservation[]{
+  getReservations():Reservation[]{
     return this.reservations;
   }
 
