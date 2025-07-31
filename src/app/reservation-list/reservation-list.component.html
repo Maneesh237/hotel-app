@@ -1,3 +1,7 @@
+<app-home></app-home>
+
+
+
 <h1>Reservation list</h1>
 <ul *ngIf="reservations.length; else noReservation">
     <li *ngFor="let reservation of reservations">
@@ -6,7 +10,10 @@
     Email: {{reservation.guestEmail}}<br>
     Check-In Date: {{reservation.checkInDate}}<br>
     Check-Out Date: {{reservation.checkOutDate}}<br>
-    Room Number: {{reservation.roomNumber}}</li>
+    Room Number: {{reservation.roomNumber}}<br>
+    <button (click)="deleteReservation(reservation.id)">Delete</button>
+    <button [routerLink]="['/update',reservation.id]">Update</button>
+</li>
 </ul>
 
 <ng-template #noReservation>

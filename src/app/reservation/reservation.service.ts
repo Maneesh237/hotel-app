@@ -19,18 +19,21 @@ export class ReservationService {
   }
 
   addReservation(reservation:Reservation):void{
+    var id = Date.now().toString();
+    reservation.id=id
     this.reservations.push(reservation);
     localStorage.setItem("reservations",JSON.stringify(this.reservations))
   }
 
-  updateReservation(reservation:Reservation):void{
-    var index = this.reservations.findIndex(res=>res.id==reservation.id)
+  updateReservation(id:string,reservation:Reservation):void{
+    var index = this.reservations.findIndex(res=>res.id==id)
+    console.log(index)
     this.reservations[index]=reservation
     localStorage.setItem("reservations",JSON.stringify(this.reservations))
   }
 
-  deleteReservation(reservation:Reservation):void{
-    var index = this.reservations.findIndex(res=>res.id==reservation.id)
+  deleteReservation(id:string):void{
+    var index = this.reservations.findIndex(res=>res.id==id)
     this.reservations.splice(index,1)
     localStorage.setItem("reservations",JSON.stringify(this.reservations))
   }
