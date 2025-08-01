@@ -1,48 +1,56 @@
 <app-home></app-home>
 
-
+<h3 class="mt-5 mb-3"> Create a new reservation</h3>
 <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
-    <div>
-        <label>Check-In Date:</label>
-        <input type="date" formControlName="checkInDate">
-        <div *ngIf="reservationForm.get('checkInDate')?.touched && reservationForm.get('checkInDate')?.invalid">
+    <div class="row mb-3">
+        <div class="col">
+        <label class="form-label">Check-In Date:</label>
+        <input class="form-control" type="date" formControlName="checkInDate">
+        <small class="text-danger" *ngIf="reservationForm.get('checkInDate')?.touched && reservationForm.get('checkInDate')?.invalid">
             *Check-In Date is required
+        </small>
         </div>
-    </div>
-    <div>
-        <label>Check-out Date:</label>
-        <input type="date" formControlName="checkOutDate">
-        <div *ngIf="reservationForm.get('checkOutDate')?.touched && reservationForm.get('checkOutDate')?.invalid">
+        <div class="col">
+        <label class="form-label">Check-out Date:</label>
+        <input class="form-control" type="date" formControlName="checkOutDate">
+        <small class="text-danger" *ngIf="reservationForm.get('checkOutDate')?.touched && reservationForm.get('checkOutDate')?.invalid">
             *Check-out Date is required
+        </small>
         </div>
     </div>
-    <div>
-        <label>First Name:</label>
-        <input type="text" formControlName="guestFirstName">
-        <div *ngIf="reservationForm.get('guestFirstName')?.touched && reservationForm.get('guestFirstName')?.invalid">
+    <div class="row mb-3">
+        <div class="col">
+        <label class="form-label">First Name:</label>
+        <input class="form-control" type="text" formControlName="guestFirstName">
+        <small class="text-danger" *ngIf="reservationForm.get('guestFirstName')?.touched && reservationForm.get('guestFirstName')?.invalid">
             *First Name is required
+        </small>
         </div>
-    </div>
-    <div>
-        <label>Last Name:</label>
-        <input type="text" formControlName="guestLastName">
-        <div *ngIf="reservationForm.get('guestLastName')?.touched && reservationForm.get('guestLastName')?.invalid">
+        <div class="col">
+        <label class="form-label">Last Name:</label>
+        <input class="form-control" type="text" formControlName="guestLastName">
+        <small class="text-danger" *ngIf="reservationForm.get('guestLastName')?.touched && reservationForm.get('guestLastName')?.invalid">
             *Last Name is required
+        </small>
         </div>
     </div>
-    <div>
-        <label>Email:</label>
-        <input type="email" formControlName="guestEmail">
-        <div *ngIf="reservationForm.get('guestEmail')?.touched && reservationForm.get('guestEmail')?.invalid">
+    <div class="row mb-3">
+        <div class="col">
+        <label class="form-label">Email:</label>
+        <input class="form-control" type="email" formControlName="guestEmail">
+        <small class="text-danger" *ngIf="reservationForm.get('guestEmail')?.touched && reservationForm.get('guestEmail')?.invalid">
             *Email is required
+        </small>
         </div>
-    </div>
-    <div>
-        <label>Room Number:</label>
-        <input type="number" formControlName="roomNumber">
-        <div *ngIf="reservationForm.get('roomNumber')?.touched && reservationForm.get('roomNumber')?.invalid">
+        <div class="col">
+        <label class="form-label">Room Number:</label>
+        <input class="form-control" type="number" formControlName="roomNumber">
+        <small class="text-danger" *ngIf="reservationForm.get('roomNumber')?.touched && reservationForm.get('roomNumber')?.invalid">
             *Room Number is required
+        </small>
         </div>
     </div>
-    <button type="submit" [disabled]="reservationForm.invalid">Submit</button>
+    <div class="d-flex justify-content-end">
+        <button class="btn btn-primary" type="submit" [disabled]="reservationForm.invalid">Submit</button>
+    </div>
 </form>

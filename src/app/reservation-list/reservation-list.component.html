@@ -2,19 +2,35 @@
 
 
 
-<h1>Reservation list</h1>
-<ul *ngIf="reservations.length; else noReservation">
-    <li *ngFor="let reservation of reservations">
-    First Name: {{reservation.guestFirstName}}<br>
-    Last Name: {{reservation.guestLastName}}<br>
-    Email: {{reservation.guestEmail}}<br>
-    Check-In Date: {{reservation.checkInDate}}<br>
-    Check-Out Date: {{reservation.checkOutDate}}<br>
-    Room Number: {{reservation.roomNumber}}<br>
-    <button (click)="deleteReservation(reservation.id)">Delete</button>
-    <button [routerLink]="['/update',reservation.id]">Update</button>
-</li>
-</ul>
+<h3 class="mt-5 mb-3">Reservation list</h3>
+<table class="table table-striped" *ngIf="reservations.length; else noReservation">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Check-In Date</th>
+            <th>Check-Out Date</th>
+            <th>Room number</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let reservation of reservations" >
+            <td>{{reservation.guestFirstName}}</td>
+            <td>{{reservation.guestLastName}}</td>
+            <td>{{reservation.guestEmail}}</td>
+            <td>{{reservation.checkInDate}}</td>
+            <td>{{reservation.checkOutDate}}</td>
+            <td>{{reservation.roomNumber}}</td>
+            <td>
+                <button class="btn btn-danger mx-1" (click)="deleteReservation(reservation.id)">Delete</button>
+                <button class="btn btn-secondary mx-1" [routerLink]="['/update',reservation.id]">Update</button>
+            </td>
+        </tr>
+    </tbody>
+    
+</table>
 
 <ng-template #noReservation>
     <p>No reservations are available</p>
